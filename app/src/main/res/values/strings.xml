@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">BillSetu AI</string>
+    <string name="ai_assistant_name">BillSetu AI</string>
+    <string name="ai_assistant_subtitle">Hindi • Hinglish • English</string>
+    <string name="sign_in_tagline">Smart business ledger &amp; voice AI accounting in Hindi, Hinglish, and English.</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="nav_dashboard">Home</string>
+    <string name="nav_parties">Parties</string>
+    <string name="nav_stock">Stock</string>
+    <string name="nav_history">Ledger</string>
+    <string name="cd_voice_assistant">Open BillSetu AI Voice Assistant</string>
+    <string name="cd_mic_start">Start voice input</string>
+    <string name="cd_mic_stop">Stop voice input</string>
+    <string name="cd_send_message">Send message</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_edit">Edit</string>
+    <string name="cd_delete">Delete</string>
+    <string name="cd_add">Add</string>
+    <string name="cd_hero_banner">BillSetu AI voice waveform transforming into structured ledger records</string>
+</resources>

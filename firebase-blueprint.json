@@ -1,0 +1,152 @@
+{
+  "entities": {
+    "Party": {
+      "title": "Party",
+      "description": "Customer or supplier ledger contact with optional GSTIN and MSME flag.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "nameLower": { "type": "string" },
+        "partyType": { "type": "string", "enum": ["CUSTOMER", "SUPPLIER", "BOTH"] },
+        "phone": { "type": "string" },
+        "gstin": { "type": "string" },
+        "msmeRegistered": { "type": "boolean" },
+        "balance": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "nameLower", "partyType", "balance", "createdAt", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Stock item with HSN, GST rate, MRP, batch/expiry, serial/IMEI, and godown assignment.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "nameLower": { "type": "string" },
+        "unit": { "type": "string" },
+        "hsnCode": { "type": "string" },
+        "gstRate": { "type": "number" },
+        "mrp": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "purchasePrice": { "type": "number" },
+        "stockQty": { "type": "number" },
+        "lowStockAlert": { "type": "number" },
+        "batchNo": { "type": "string" },
+        "expiryDate": { "type": "string" },
+        "serialNo": { "type": "string" },
+        "godownId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "nameLower", "unit", "salePrice", "purchasePrice", "stockQty", "lowStockAlert", "createdAt", "updatedAt"]
+    },
+    "LedgerTransaction": {
+      "title": "LedgerTransaction",
+      "description": "Accounting voucher supporting GST split, invoices, quotes, orders, challans, and AI sources.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "txType": { "type": "string", "enum": ["SALE", "PURCHASE", "PAYMENT_IN", "PAYMENT_OUT", "EXPENSE"] },
+        "docType": { "type": "string", "enum": ["INVOICE", "QUOTE", "PURCHASE_ORDER", "CHALLAN", "CONTRA", "JOURNAL"] },
+        "invoiceNo": { "type": "string" },
+        "partyId": { "type": "string" },
+        "partyName": { "type": "string" },
+        "partyGstin": { "type": "string" },
+        "itemId": { "type": "string" },
+        "itemName": { "type": "string" },
+        "hsnCode": { "type": "string" },
+        "quantity": { "type": "number" },
+        "rate": { "type": "number" },
+        "unit": { "type": "string" },
+        "gstRate": { "type": "number" },
+        "cgst": { "type": "number" },
+        "sgst": { "type": "number" },
+        "igst": { "type": "number" },
+        "interState": { "type": "boolean" },
+        "totalAmount": { "type": "number" },
+        "paymentMode": { "type": "string", "enum": ["CASH", "UPI", "BANK", "CREDIT"] },
+        "txDate": { "type": "string" },
+        "notes": { "type": "string" },
+        "source": { "type": "string", "enum": ["VOICE_AI", "TEXT_AI", "OCR_AI", "MANUAL"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "txType", "quantity", "rate", "totalAmount", "paymentMode", "txDate", "source", "createdAt", "updatedAt"]
+    },
+    "Godown": {
+      "title": "Godown",
+      "description": "Warehouse or branch location for multi-godown stock tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "location": { "type": "string" },
+        "managerName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "createdAt", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Employee record for attendance and payroll calculations (PF, ESI, PT).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "roleTitle": { "type": "string" },
+        "monthlySalary": { "type": "number" },
+        "daysPresent": { "type": "integer" },
+        "workingDays": { "type": "integer" },
+        "phone": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "roleTitle", "monthlySalary", "daysPresent", "workingDays", "createdAt", "updatedAt"]
+    },
+    "AuditLogEntry": {
+      "title": "AuditLogEntry",
+      "description": "Immutable audit trail entry for create, edit, and delete events.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "action": { "type": "string" },
+        "entityType": { "type": "string" },
+        "entityName": { "type": "string" },
+        "details": { "type": "string" },
+        "actorRole": { "type": "string", "enum": ["OWNER", "ACCOUNTANT", "CA", "STAFF"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "action", "entityType", "entityName", "details", "actorRole", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/parties/{partyId}": {
+      "schema": { "$ref": "Party" },
+      "description": "Private customer and supplier ledger contacts."
+    },
+    "/users/{userId}/items/{itemId}": {
+      "schema": { "$ref": "InventoryItem" },
+      "description": "Private inventory items and stock records."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "LedgerTransaction" },
+      "description": "Private accounting vouchers and GST invoices."
+    },
+    "/users/{userId}/godowns/{godownId}": {
+      "schema": { "$ref": "Godown" },
+      "description": "Private multi-godown warehouse/branch locations."
+    },
+    "/users/{userId}/staff/{staffId}": {
+      "schema": { "$ref": "StaffMember" },
+      "description": "Private payroll staff roster."
+    },
+    "/users/{userId}/auditLogs/{logId}": {
+      "schema": { "$ref": "AuditLogEntry" },
+      "description": "Immutable append-only audit trail."
+    }
+  }
+}

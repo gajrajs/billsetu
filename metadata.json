@@ -1,0 +1,6 @@
+{
+  "name": "BillSetu AI",
+  "description": "Smart business accounting, party ledger, and inventory app with a Hindi, Hinglish, and English voice AI assistant powered by Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
