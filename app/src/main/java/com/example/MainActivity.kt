@@ -81,6 +81,7 @@ import com.example.ui.theme.BillSetuTheme
 import com.example.viewmodel.BillSetuViewModel
 import com.example.viewmodel.QuickVoucherRequest
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
 
@@ -110,16 +111,24 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun BillSetuRoot() {
-    var currentUser by remember { mutableStateOf(Firebase.auth.currentUser) }
-    var isLocalTestMode by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val firebaseReady = remember(context) { FirebaseApp.getApps(context).isNotEmpty() }
+    var currentUser by remember {
+        mutableStateOf(if (firebaseReady) Firebase.auth.currentUser else null)
+    }
+    var isLocalTestMode by remember { mutableStateOf(!firebaseReady) }
 
-    DisposableEffect(Unit) {
-        val listener = FirebaseAuth.AuthStateListener { auth ->
-            currentUser = auth.currentUser
-            if (auth.currentUser != null) isLocalTestMode = false
+    DisposableEffect(firebaseReady) {
+        if (!firebaseReady) {
+            onDispose { }
+        } else {
+            val listener = FirebaseAuth.AuthStateListener { auth ->
+                currentUser = auth.currentUser
+                if (auth.currentUser != null) isLocalTestMode = false
+            }
+            Firebase.auth.addAuthStateListener(listener)
+            onDispose { Firebase.auth.removeAuthStateListener(listener) }
         }
-        Firebase.auth.addAuthStateListener(listener)
-        onDispose { Firebase.auth.removeAuthStateListener(listener) }
     }
 
     when {
@@ -141,7 +150,9 @@ private fun BillSetuRoot() {
                     uid = "local-test",
                     userEmail = "Local Test Mode",
                     isTestMode = true,
-                    onExitTestMode = { isLocalTestMode = false }
+                    onExitTestMode = {
+                        if (firebaseReady) isLocalTestMode = false
+                    }
                 )
             }
         }
@@ -149,7 +160,7 @@ private fun BillSetuRoot() {
             AuthScreen(
                 onAuthSuccess = {
                     isLocalTestMode = false
-                    currentUser = Firebase.auth.currentUser
+                    if (firebaseReady) currentUser = Firebase.auth.currentUser
                 },
                 onEnterTestMode = { isLocalTestMode = true }
             )

@@ -29,6 +29,17 @@ jobs:
             yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
           fi
 
+      - name: Configure google-services.json (from secret if set)
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+            echo "Restored app/google-services.json from GitHub Secret."
+          elif [ ! -f app/google-services.json ]; then
+            echo "::warning::app/google-services.json not found. Building APK in Local Test Mode (add GOOGLE_SERVICES_JSON secret to enable Firebase cloud sync & AI)."
+          fi
+
       - name: Restore debug keystore
         run: |
           if [ -f debug.keystore.base64 ]; then
